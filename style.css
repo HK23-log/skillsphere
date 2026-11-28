@@ -1,0 +1,475 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #f8f9ff;
+    color: #20213a;
+}
+
+/* Navbar */
+
+header {
+    background: white;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+}
+
+.navbar {
+    max-width: 1200px;
+    margin: auto;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: 800;
+    color: #272451;
+}
+
+.logo span {
+    color: #7155e8;
+}
+
+.nav-links {
+    display: flex;
+    gap: 28px;
+    list-style: none;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #555;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.nav-links a:hover {
+    color: #7155e8;
+}
+
+.nav-btn {
+    background: #7155e8;
+    color: white;
+    padding: 11px 22px;
+    text-decoration: none;
+    border-radius: 8px;
+}
+
+/* Hero */
+
+.hero {
+    min-height: 570px;
+    padding: 80px 10%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+    background: linear-gradient(120deg, #f1efff, #e9f4ff);
+}
+
+.hero-content {
+    max-width: 550px;
+}
+
+.tagline {
+    color: #7155e8;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.hero h1 {
+    font-size: 48px;
+    line-height: 1.25;
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    color: #7155e8;
+}
+
+.hero-content > p:not(.tagline) {
+    color: #666;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.primary-btn {
+    display: inline-block;
+    border: none;
+    background: #7155e8;
+    color: white;
+    padding: 14px 25px;
+    border-radius: 8px;
+    font-size: 15px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.primary-btn:hover,
+.nav-btn:hover {
+    background: #5035c2;
+    transform: translateY(-3px);
+}
+
+.hero-card {
+    background: white;
+    padding: 45px;
+    border-radius: 25px;
+    text-align: center;
+    width: 340px;
+    box-shadow: 0 15px 40px rgba(80,60,160,0.12);
+}
+
+.book-icon {
+    font-size: 75px;
+    margin-bottom: 15px;
+}
+
+.hero-card h2 {
+    font-size: 22px;
+}
+
+.hero-card > p {
+    color: #888;
+    margin: 10px 0 25px;
+}
+
+.stats {
+    display: flex;
+    justify-content: space-around;
+    border-top: 1px solid #eee;
+    padding-top: 20px;
+}
+
+.stats h3 {
+    color: #7155e8;
+    font-size: 23px;
+}
+
+.stats p {
+    font-size: 12px;
+    color: #888;
+}
+
+/* Common Sections */
+
+.section {
+    padding: 85px 10%;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-heading h2,
+.about h2 {
+    font-size: 34px;
+    margin-bottom: 12px;
+}
+
+.section-heading > p:last-child {
+    color: #777;
+}
+
+/* Courses */
+
+.course-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.course-card {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.04);
+    transition: 0.3s;
+    border: 1px solid #eee;
+}
+
+.course-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px rgba(80,60,160,0.12);
+}
+
+.course-icon {
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+
+.level {
+    background: #eeeaff;
+    color: #7155e8;
+    padding: 5px 12px;
+    font-size: 11px;
+    border-radius: 20px;
+}
+
+.course-card h3 {
+    margin: 20px 0 10px;
+}
+
+.course-card > p {
+    color: #777;
+    font-size: 13px;
+    line-height: 1.8;
+    min-height: 70px;
+}
+
+.course-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: #777;
+    margin: 20px 0;
+}
+
+.enroll-btn {
+    width: 100%;
+    padding: 12px;
+    background: #7155e8;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.enroll-btn:hover {
+    background: #5035c2;
+}
+
+/* Dashboard */
+
+.dashboard {
+    background: #f0efff;
+}
+
+.dashboard-box {
+    max-width: 800px;
+    margin: auto;
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    min-height: 150px;
+}
+
+.dashboard-box h3 {
+    margin-bottom: 20px;
+}
+
+.empty-message {
+    color: #999;
+    text-align: center;
+    padding: 25px;
+}
+
+.enrolled-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 15px;
+    border: 1px solid #eee;
+    border-radius: 8px;
+    margin-bottom: 12px;
+}
+
+.enrolled-item button {
+    background: #ffecec;
+    color: #e44b4b;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* About */
+
+.about {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 40px;
+}
+
+.about-content {
+    max-width: 650px;
+}
+
+.about-content > p:last-child {
+    color: #777;
+    line-height: 2;
+    margin-top: 20px;
+}
+
+.about-icon {
+    font-size: 120px;
+    background: #eeeaff;
+    padding: 40px;
+    border-radius: 30px;
+}
+
+/* Contact */
+
+.contact {
+    background: #f0efff;
+}
+
+.contact-form {
+    max-width: 550px;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.contact-form input,
+.contact-form textarea {
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    outline: none;
+    font-size: 14px;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    border-color: #7155e8;
+}
+
+.contact-form textarea {
+    height: 130px;
+    resize: vertical;
+}
+
+.contact-form button {
+    width: fit-content;
+}
+
+/* Footer */
+
+footer {
+    background: #20213a;
+    color: white;
+    text-align: center;
+    padding: 40px 20px;
+}
+
+footer .logo {
+    color: white;
+    margin-bottom: 10px;
+}
+
+footer p {
+    color: #bbb;
+    font-size: 13px;
+    margin-top: 10px;
+}
+
+/* Toast */
+
+.toast {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    background: #20213a;
+    color: white;
+    padding: 15px 22px;
+    border-radius: 8px;
+    opacity: 0;
+    pointer-events: none;
+    transition: 0.3s;
+    z-index: 200;
+}
+
+.toast.show {
+    opacity: 1;
+}
+
+/* Responsive Design */
+
+@media (max-width: 850px) {
+    .navbar {
+        flex-wrap: wrap;
+        gap: 18px;
+    }
+
+    .nav-links {
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .course-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .about {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+@media (max-width: 550px) {
+    .navbar {
+        justify-content: center;
+    }
+
+    .nav-links {
+        justify-content: center;
+    }
+
+    .hero h1 {
+        font-size: 34px;
+    }
+
+    .hero-card {
+        width: 100%;
+    }
+
+    .course-container {
+        grid-template-columns: 1fr;
+    }
+
+    .section {
+        padding: 60px 6%;
+    }
+
+    .section-heading h2,
+    .about h2 {
+        font-size: 27px;
+    }
+}
+
+/* Supabase authentication additions */
+.account { background: #fff; }
+.account-box { max-width: 550px; margin: auto; background: #f8f9ff; padding: 30px; border-radius: 15px; border: 1px solid #eee; }
+.auth-status { background: #eeeaff; color: #5035c2; padding: 12px 15px; border-radius: 8px; margin-bottom: 18px; font-size: 14px; }
+.auth-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.secondary-btn { display: inline-block; border: 1px solid #7155e8; background: white; color: #5035c2; padding: 14px 22px; border-radius: 8px; font-size: 15px; cursor: pointer; }
+.secondary-btn:hover { background: #eeeaff; }
+.small-note { color: #777; font-size: 12px; line-height: 1.6; margin-top: 15px; }
+.enrolled-item p { color: #888; font-size: 12px; margin-top: 4px; }
+[hidden] { display: none !important; }
+@media (max-width: 550px) { .account-box { padding: 20px; } .auth-actions { flex-direction: column; } .auth-actions button { width: 100%; } }

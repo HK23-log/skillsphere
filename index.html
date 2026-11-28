@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SkillSphere - Learn without limits">
+  <title>SkillSphere - Learn Without Limits</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header>
+    <nav class="navbar">
+      <h2 class="logo">Skill<span>Sphere.</span></h2>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li><li><a href="#courses">Courses</a></li>
+        <li><a href="#account">Account</a></li><li><a href="#dashboard">Dashboard</a></li>
+        <li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li>
+      </ul>
+      <a href="#courses" class="nav-btn">Get Started</a>
+    </nav>
+  </header>
+
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <p class="tagline">LEARN TODAY, LEAD TOMORROW</p>
+      <h1>Unlock Your Potential With <span>Online Learning</span></h1>
+      <p>Learn new skills, explore exciting courses and build a successful future with SkillSphere.</p>
+      <a href="#courses" class="primary-btn">Explore Courses →</a>
+    </div>
+    <div class="hero-image"><div class="hero-card">
+      <div class="book-icon">📚</div><h2>Learn Something New</h2><p>Your journey starts here!</p>
+      <div class="stats"><div><h3>3</h3><p>Courses</p></div><div><h3>∞</h3><p>Opportunities</p></div></div>
+    </div></div>
+  </section>
+
+  <section class="courses section" id="courses">
+    <div class="section-heading"><p class="tagline">EXPLORE AND LEARN</p><h2>Popular Courses</h2><p>Choose a course and start your learning journey.</p></div>
+    <div class="course-container" id="courseContainer" aria-live="polite">
+      <p class="empty-message">Loading courses...</p>
+    </div>
+  </section>
+
+  <section class="account section" id="account">
+    <div class="section-heading"><p class="tagline">YOUR SKILLSPHERE ACCOUNT</p><h2>Student Login / Registration</h2><p>Create an account or sign in to save your enrollments.</p></div>
+    <div class="account-box">
+      <div id="authStatus" class="auth-status">You are not signed in.</div>
+      <form id="authForm" class="contact-form">
+        <input type="text" id="authName" placeholder="Full name (required for registration)" autocomplete="name">
+        <input type="email" id="authEmail" placeholder="Email address" autocomplete="email" required>
+        <input type="password" id="authPassword" placeholder="Password (minimum 6 characters)" autocomplete="current-password" minlength="6" required>
+        <div class="auth-actions">
+          <button type="button" id="signUpBtn" class="primary-btn">Create Account</button>
+          <button type="submit" class="secondary-btn">Sign In</button>
+          <button type="button" id="signOutBtn" class="secondary-btn" hidden>Sign Out</button>
+        </div>
+      </form>
+      <p class="small-note">If email confirmation is enabled in Supabase, verify the email sent to you before signing in.</p>
+    </div>
+  </section>
+
+  <section class="dashboard section" id="dashboard">
+    <div class="section-heading"><p class="tagline">YOUR LEARNING SPACE</p><h2>Student Dashboard</h2><p>Track your enrolled courses here.</p></div>
+    <div class="dashboard-box"><h3>My Enrolled Courses</h3><div id="enrolledCourses"><p class="empty-message">Sign in to view your enrolled courses.</p></div></div>
+  </section>
+
+  <section class="about section" id="about">
+    <div class="about-content"><p class="tagline">ABOUT SKILLSPHERE</p><h2>Education Made Simple For Everyone</h2>
+      <p>SkillSphere is an online learning platform designed to help students develop technical knowledge and practical skills. Our goal is to make learning simple, accessible and enjoyable.</p>
+    </div><div class="about-icon">🎓</div>
+  </section>
+
+  <section class="contact section" id="contact">
+    <div class="section-heading"><p class="tagline">GET IN TOUCH</p><h2>Contact Us</h2><p>Have questions? We would love to hear from you.</p></div>
+    <form id="contactForm" class="contact-form">
+      <input type="text" id="contactName" placeholder="Your Name" required maxlength="100">
+      <input type="email" id="contactEmail" placeholder="Your Email" required maxlength="255">
+      <textarea id="contactMessage" placeholder="Your Message" required maxlength="3000"></textarea>
+      <button type="submit" class="primary-btn">Send Message →</button>
+    </form>
+  </section>
+
+  <footer><h2 class="logo">Skill<span>Sphere.</span></h2><p>Learn Without Limits. Build Your Future.</p><p>© 2026 SkillSphere. All Rights Reserved.</p></footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Supabase JavaScript client (v2 UMD build) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
