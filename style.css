@@ -1,4 +1,3 @@
-
 * {
     margin: 0;
     padding: 0;
@@ -7,9 +6,18 @@
     scroll-behavior: smooth;
 }
 
+html, body {
+    overflow-x: hidden;
+}
+
 body {
     background: #f8f9ff;
     color: #20213a;
+    line-height: 1.5;
+}
+
+body.overlay-open {
+    overflow: hidden;
 }
 
 /* Navbar */
@@ -19,32 +27,41 @@ header {
     position: sticky;
     top: 0;
     z-index: 100;
-    box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
 }
 
 .navbar {
     max-width: 1200px;
     margin: auto;
-    padding: 20px;
+    padding: 16px 20px;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    position: relative;
 }
 
 .logo {
     font-size: 27px;
     font-weight: 800;
     color: #272451;
+    text-decoration: none;
 }
 
 .logo span {
     color: #7155e8;
 }
 
+.nav-menu {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
 .nav-links {
     display: flex;
-    gap: 28px;
+    gap: 24px;
     list-style: none;
+    align-items: center;
 }
 
 .nav-links a {
@@ -52,10 +69,19 @@ header {
     color: #555;
     font-size: 14px;
     font-weight: 500;
+    transition: color 0.2s;
 }
 
 .nav-links a:hover {
     color: #7155e8;
+}
+
+.admin-nav-link {
+    background: #eeeaff;
+    color: #5035c2 !important;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-weight: 600 !important;
 }
 
 .nav-btn {
@@ -64,6 +90,33 @@ header {
     padding: 11px 22px;
     text-decoration: none;
     border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    transition: 0.3s;
+    white-space: nowrap;
+}
+
+.menu-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 42px;
+    height: 42px;
+    background: #f3f1ff;
+    border: 1px solid #e2dcff;
+    border-radius: 8px;
+    cursor: pointer;
+    padding: 8px;
+}
+
+.menu-toggle span {
+    display: block;
+    width: 100%;
+    height: 2.5px;
+    background: #272451;
+    border-radius: 2px;
+    transition: 0.3s;
 }
 
 /* Hero */
@@ -106,23 +159,89 @@ header {
     margin-bottom: 30px;
 }
 
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
 .primary-btn {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     border: none;
     background: #7155e8;
     color: white;
     padding: 14px 25px;
     border-radius: 8px;
     font-size: 15px;
+    font-weight: 500;
     cursor: pointer;
     text-decoration: none;
     transition: 0.3s;
+    min-height: 46px;
 }
 
 .primary-btn:hover,
 .nav-btn:hover {
     background: #5035c2;
-    transform: translateY(-3px);
+    transform: translateY(-2px);
+}
+
+.primary-btn:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.secondary-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #7155e8;
+    background: white;
+    color: #5035c2;
+    padding: 14px 22px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: none;
+    transition: 0.25s;
+    min-height: 46px;
+}
+
+.secondary-btn:hover {
+    background: #eeeaff;
+}
+
+.danger-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    background: #ffecec;
+    color: #d63636;
+    padding: 12px 18px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.danger-btn:hover {
+    background: #ffd7d7;
+}
+
+.small-btn {
+    padding: 9px 14px;
+    font-size: 13px;
+    min-height: 38px;
+}
+
+.full-width-btn {
+    width: 100%;
 }
 
 .hero-card {
@@ -131,7 +250,8 @@ header {
     border-radius: 25px;
     text-align: center;
     width: 340px;
-    box-shadow: 0 15px 40px rgba(80,60,160,0.12);
+    max-width: 100%;
+    box-shadow: 0 15px 40px rgba(80, 60, 160, 0.12);
 }
 
 .book-icon {
@@ -173,7 +293,7 @@ header {
 
 .section-heading {
     text-align: center;
-    margin-bottom: 45px;
+    margin-bottom: 40px;
 }
 
 .section-heading h2,
@@ -188,6 +308,33 @@ header {
 
 /* Courses */
 
+.course-filters {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 32px;
+}
+
+.filter-btn {
+    border: 1px solid #dfd8ff;
+    background: white;
+    color: #555;
+    padding: 9px 18px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    background: #7155e8;
+    color: white;
+    border-color: #7155e8;
+}
+
 .course-container {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -196,40 +343,72 @@ header {
 
 .course-card {
     background: white;
-    padding: 30px;
+    padding: 28px;
     border-radius: 15px;
-    box-shadow: 0 5px 25px rgba(0,0,0,0.04);
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.04);
     transition: 0.3s;
     border: 1px solid #eee;
+    display: flex;
+    flex-direction: column;
 }
 
 .course-card:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 15px 30px rgba(80,60,160,0.12);
+    transform: translateY(-6px);
+    box-shadow: 0 15px 30px rgba(80, 60, 160, 0.12);
+}
+
+.course-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
 }
 
 .course-icon {
-    font-size: 40px;
-    margin-bottom: 15px;
+    font-size: 38px;
+}
+
+.course-price-tag {
+    font-weight: 700;
+    font-size: 17px;
+    color: #272451;
+    background: #f3f1ff;
+    padding: 5px 12px;
+    border-radius: 8px;
 }
 
 .level {
+    display: inline-block;
+    width: fit-content;
     background: #eeeaff;
     color: #7155e8;
     padding: 5px 12px;
     font-size: 11px;
+    font-weight: 600;
     border-radius: 20px;
 }
 
 .course-card h3 {
-    margin: 20px 0 10px;
+    margin: 14px 0 8px;
+    font-size: 19px;
 }
 
 .course-card > p {
     color: #777;
     font-size: 13px;
-    line-height: 1.8;
-    min-height: 70px;
+    line-height: 1.75;
+    flex-grow: 1;
+}
+
+.course-meta-mini {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid #f2f2f7;
+    font-size: 12px;
+    color: #555;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
 }
 
 .course-info {
@@ -237,7 +416,7 @@ header {
     justify-content: space-between;
     font-size: 12px;
     color: #777;
-    margin: 20px 0;
+    margin: 14px 0 18px;
 }
 
 .enroll-btn {
@@ -249,10 +428,57 @@ header {
     border-radius: 7px;
     cursor: pointer;
     font-size: 14px;
+    font-weight: 500;
+    transition: 0.2s;
+    min-height: 44px;
 }
 
 .enroll-btn:hover {
     background: #5035c2;
+}
+
+.enroll-btn.enrolled {
+    background: #e9fbf0;
+    color: #16794c;
+    border: 1px solid #bfead1;
+}
+
+/* Account & Auth */
+
+.account {
+    background: #fff;
+}
+
+.account-box {
+    max-width: 550px;
+    margin: auto;
+    background: #f8f9ff;
+    padding: 30px;
+    border-radius: 15px;
+    border: 1px solid #eee;
+}
+
+.auth-status {
+    background: #eeeaff;
+    color: #5035c2;
+    padding: 12px 15px;
+    border-radius: 8px;
+    margin-bottom: 18px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.auth-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.small-note {
+    color: #777;
+    font-size: 12px;
+    line-height: 1.6;
+    margin-top: 15px;
 }
 
 /* Dashboard */
@@ -262,22 +488,38 @@ header {
 }
 
 .dashboard-box {
-    max-width: 800px;
+    max-width: 850px;
     margin: auto;
     background: white;
     padding: 30px;
     border-radius: 15px;
     min-height: 150px;
+    box-shadow: 0 6px 22px rgba(32, 33, 58, 0.04);
 }
 
-.dashboard-box h3 {
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
     margin-bottom: 20px;
+}
+
+.badge-pill {
+    background: #eeeaff;
+    color: #5035c2;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
 }
 
 .empty-message {
     color: #999;
     text-align: center;
     padding: 25px;
+    grid-column: 1 / -1;
 }
 
 .enrolled-item {
@@ -285,19 +527,657 @@ header {
     justify-content: space-between;
     align-items: center;
     gap: 15px;
-    padding: 15px;
+    padding: 16px;
     border: 1px solid #eee;
-    border-radius: 8px;
+    border-radius: 10px;
     margin-bottom: 12px;
 }
 
-.enrolled-item button {
+.enrolled-item p {
+    color: #777;
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+.enrolled-actions {
+    display: flex;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.enrolled-item .remove-btn {
     background: #ffecec;
     color: #e44b4b;
-    padding: 8px 12px;
+    padding: 9px 14px;
     border: none;
-    border-radius: 5px;
+    border-radius: 6px;
     cursor: pointer;
+    font-weight: 500;
+}
+
+/* Admin Section & Console */
+
+.admin-section {
+    background: #ffffff;
+    border-top: 1px solid #eee;
+    border-bottom: 1px solid #eee;
+}
+
+.admin-badge-bar {
+    background: #20213a;
+    color: #ffffff;
+}
+
+.admin-dashboard {
+    max-width: 1150px;
+    margin: auto;
+    background: #f8f9ff;
+    border: 1px solid #e6e4f5;
+    border-radius: 18px;
+    padding: 28px;
+}
+
+.admin-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #e6e4f5;
+    margin-bottom: 24px;
+}
+
+.admin-topbar-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.admin-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.admin-stat-card {
+    background: white;
+    padding: 18px;
+    border-radius: 12px;
+    border: 1px solid #eceaf8;
+}
+
+.admin-stat-card span {
+    font-size: 12px;
+    color: #777;
+    display: block;
+}
+
+.admin-stat-card strong {
+    font-size: 24px;
+    color: #7155e8;
+    display: block;
+    margin-top: 4px;
+}
+
+.admin-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.admin-tab {
+    background: white;
+    border: 1px solid #dfd8ff;
+    color: #444;
+    padding: 10px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.admin-tab.active {
+    background: #7155e8;
+    color: white;
+    border-color: #7155e8;
+}
+
+.admin-panel-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 20px;
+    align-items: start;
+}
+
+.admin-card-form,
+.admin-list-card {
+    background: white;
+    border: 1px solid #eceaf8;
+    border-radius: 12px;
+    padding: 22px;
+}
+
+.admin-card-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.admin-card-form h4,
+.admin-list-card h4 {
+    margin-bottom: 8px;
+    font-size: 17px;
+}
+
+.field-label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 12px;
+    color: #555;
+    font-weight: 500;
+}
+
+.admin-card-form input,
+.admin-card-form select,
+.admin-card-form textarea,
+.payment-form input,
+.payment-form select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 14px;
+    outline: none;
+    background: white;
+}
+
+.admin-card-form input:focus,
+.admin-card-form select:focus,
+.admin-card-form textarea:focus,
+.payment-form input:focus,
+.payment-form select:focus {
+    border-color: #7155e8;
+}
+
+.admin-card-form textarea {
+    min-height: 85px;
+    resize: vertical;
+}
+
+.form-row-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    color: #555;
+    cursor: pointer;
+}
+
+.checkbox-label input {
+    width: 18px;
+    height: 18px;
+    accent-color: #7155e8;
+}
+
+.admin-item-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.admin-row-card {
+    border: 1px solid #eee;
+    border-radius: 10px;
+    padding: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.admin-row-info strong {
+    display: block;
+    font-size: 15px;
+}
+
+.admin-row-info p {
+    color: #666;
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+.status-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 999px;
+    margin-left: 6px;
+}
+
+.status-tag.active {
+    background: #e9fbf0;
+    color: #16794c;
+}
+
+.status-tag.inactive {
+    background: #f1f1f4;
+    color: #666;
+}
+
+.admin-row-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    min-width: 650px;
+}
+
+.admin-table th,
+.admin-table td {
+    text-align: left;
+    padding: 12px 10px;
+    border-bottom: 1px solid #eee;
+}
+
+.admin-table th {
+    color: #555;
+    font-weight: 600;
+    background: #faf9ff;
+}
+
+/* ==========================================================================
+   Course Detail Page & Payment Page Overlays
+   ========================================================================== */
+.page-overlay {
+    position: fixed;
+    inset: 0;
+    background: #f8f9ff;
+    z-index: 150;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.overlay-topbar {
+    position: sticky;
+    top: 0;
+    background: white;
+    border-bottom: 1px solid #eceaf8;
+    z-index: 10;
+    padding: 14px 20px;
+}
+
+.overlay-topbar-inner {
+    max-width: 1140px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.back-btn {
+    background: #f3f1ff;
+    color: #5035c2;
+    border: 1px solid #dfd8ff;
+    padding: 9px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.back-btn:hover {
+    background: #e6e0ff;
+}
+
+.step-indicator {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    flex-wrap: wrap;
+}
+
+.step {
+    color: #999;
+    font-weight: 500;
+}
+
+.step.active {
+    color: #7155e8;
+    font-weight: 700;
+}
+
+.step.done {
+    color: #16794c;
+    font-weight: 600;
+}
+
+.step-sep {
+    color: #ccc;
+}
+
+.overlay-container {
+    max-width: 1140px;
+    margin: 30px auto 60px;
+    padding: 0 20px;
+}
+
+/* Course Detail Page Layout */
+
+.detail-grid {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    gap: 28px;
+    align-items: start;
+}
+
+.detail-header-card,
+.detail-syllabus-card,
+.checkout-summary-card,
+.payment-form-card,
+.payment-summary-card {
+    background: white;
+    border: 1px solid #eceaf8;
+    border-radius: 16px;
+    padding: 28px;
+    box-shadow: 0 6px 24px rgba(32, 33, 58, 0.04);
+}
+
+.detail-icon-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+}
+
+.detail-icon {
+    font-size: 46px;
+}
+
+.rating-pill {
+    background: #fff8e6;
+    color: #a66d00;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.detail-header-card h1 {
+    font-size: 32px;
+    line-height: 1.25;
+    margin-bottom: 12px;
+}
+
+.detail-description {
+    color: #555;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.detail-specs-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    margin: 22px 0;
+}
+
+.spec-card {
+    background: white;
+    border: 1px solid #eceaf8;
+    border-radius: 12px;
+    padding: 18px;
+}
+
+.spec-card-wide {
+    grid-column: 1 / -1;
+}
+
+.spec-label {
+    display: block;
+    font-size: 12px;
+    color: #777;
+    margin-bottom: 4px;
+}
+
+.spec-card strong {
+    font-size: 15px;
+    color: #20213a;
+}
+
+.detail-syllabus-card h3 {
+    margin-bottom: 14px;
+    font-size: 19px;
+}
+
+.syllabus-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.syllabus-list li {
+    background: #f8f9ff;
+    padding: 12px 15px;
+    border-radius: 8px;
+    border-left: 3px solid #7155e8;
+    font-size: 14px;
+}
+
+.checkout-summary-card {
+    position: sticky;
+    top: 84px;
+}
+
+.price-display {
+    font-size: 36px;
+    font-weight: 800;
+    color: #272451;
+    margin-bottom: 6px;
+}
+
+.price-subtext {
+    font-size: 12px;
+    color: #777;
+    margin-bottom: 18px;
+}
+
+.summary-checklist {
+    list-style: none;
+    border-top: 1px solid #eee;
+    border-bottom: 1px solid #eee;
+    padding: 16px 0;
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 13px;
+    color: #444;
+}
+
+/* Payment Page Layout */
+
+.payment-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 28px;
+    align-items: start;
+}
+
+.payment-methods {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.pay-method-btn {
+    border: 1px solid #dfd8ff;
+    background: #faf9ff;
+    color: #444;
+    padding: 12px 10px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.pay-method-btn.active {
+    background: #7155e8;
+    color: white;
+    border-color: #7155e8;
+}
+
+.pay-method-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+.coupon-box {
+    display: flex;
+    gap: 10px;
+    margin-top: 6px;
+}
+
+.coupon-box input {
+    flex: 1;
+}
+
+.order-course-mini {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    padding: 16px 0;
+    border-top: 1px solid #eee;
+    border-bottom: 1px solid #eee;
+    margin: 14px 0;
+}
+
+.order-icon {
+    font-size: 36px;
+}
+
+.order-course-mini strong {
+    display: block;
+    font-size: 15px;
+}
+
+.order-course-mini p {
+    font-size: 12px;
+    color: #666;
+    margin-top: 3px;
+}
+
+.price-breakdown {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.price-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    color: #555;
+}
+
+.price-row.total {
+    border-top: 1px solid #eee;
+    padding-top: 12px;
+    margin-top: 4px;
+    font-size: 18px;
+    font-weight: 700;
+    color: #20213a;
+}
+
+/* Receipt View */
+
+.receipt-card {
+    max-width: 640px;
+    margin: 20px auto;
+    background: white;
+    border: 1px solid #eceaf8;
+    border-radius: 18px;
+    padding: 36px 28px;
+    text-align: center;
+    box-shadow: 0 12px 35px rgba(80, 60, 160, 0.08);
+}
+
+.receipt-icon {
+    font-size: 60px;
+    margin-bottom: 12px;
+}
+
+.receipt-subtitle {
+    color: #666;
+    font-size: 14px;
+    margin: 8px 0 24px;
+}
+
+.receipt-details {
+    background: #f8f9ff;
+    border: 1px solid #eceaf8;
+    border-radius: 12px;
+    padding: 18px;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.receipt-details > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 13px;
+    border-bottom: 1px dashed #e2e0f0;
+    padding-bottom: 8px;
+}
+
+.receipt-details > div:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.receipt-details span {
+    color: #777;
+}
+
+.receipt-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
 }
 
 /* About */
@@ -347,6 +1227,7 @@ header {
     border-radius: 8px;
     outline: none;
     font-size: 14px;
+    width: 100%;
 }
 
 .contact-form input:focus,
@@ -359,7 +1240,7 @@ header {
     resize: vertical;
 }
 
-.contact-form button {
+.contact-form > button {
     width: fit-content;
 }
 
@@ -375,6 +1256,7 @@ footer {
 footer .logo {
     color: white;
     margin-bottom: 10px;
+    display: inline-block;
 }
 
 footer p {
@@ -389,36 +1271,100 @@ footer p {
     position: fixed;
     bottom: 25px;
     right: 25px;
+    max-width: calc(100vw - 32px);
     background: #20213a;
     color: white;
-    padding: 15px 22px;
+    padding: 14px 20px;
     border-radius: 8px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
     opacity: 0;
+    transform: translateY(10px);
     pointer-events: none;
     transition: 0.3s;
-    z-index: 200;
+    z-index: 250;
+    font-size: 14px;
 }
 
 .toast.show {
     opacity: 1;
+    transform: translateY(0);
+}
+
+[hidden] {
+    display: none !important;
 }
 
 /* Responsive Design */
 
+@media (max-width: 980px) {
+    .admin-stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .admin-panel-grid,
+    .detail-grid,
+    .payment-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .checkout-summary-card {
+        position: static;
+    }
+}
+
 @media (max-width: 850px) {
-    .navbar {
-        flex-wrap: wrap;
-        gap: 18px;
+    .menu-toggle {
+        display: flex;
+    }
+
+    .nav-menu {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: white;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 16px;
+        padding: 20px;
+        box-shadow: 0 12px 25px rgba(0, 0, 0, 0.08);
+        border-top: 1px solid #f0eefc;
+    }
+
+    .nav-menu.open {
+        display: flex;
     }
 
     .nav-links {
-        gap: 15px;
-        flex-wrap: wrap;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+
+    .nav-links a {
+        display: block;
+        padding: 10px 12px;
+        border-radius: 8px;
+        font-size: 15px;
+    }
+
+    .nav-links a:hover {
+        background: #f5f3ff;
+    }
+
+    .nav-btn {
+        text-align: center;
     }
 
     .hero {
         flex-direction: column;
         text-align: center;
+        padding: 60px 6%;
+    }
+
+    .hero-actions {
+        justify-content: center;
     }
 
     .course-container {
@@ -431,21 +1377,14 @@ footer p {
     }
 }
 
-@media (max-width: 550px) {
-    .navbar {
-        justify-content: center;
-    }
-
-    .nav-links {
-        justify-content: center;
-    }
-
+@media (max-width: 600px) {
     .hero h1 {
-        font-size: 34px;
+        font-size: 32px;
     }
 
     .hero-card {
         width: 100%;
+        padding: 32px 22px;
     }
 
     .course-container {
@@ -453,23 +1392,78 @@ footer p {
     }
 
     .section {
-        padding: 60px 6%;
+        padding: 60px 5%;
     }
 
     .section-heading h2,
-    .about h2 {
-        font-size: 27px;
+    .about h2,
+    .detail-header-card h1 {
+        font-size: 25px;
+    }
+
+    .account-box,
+    .dashboard-box,
+    .admin-dashboard,
+    .admin-card-form,
+    .admin-list-card,
+    .detail-header-card,
+    .detail-syllabus-card,
+    .checkout-summary-card,
+    .payment-form-card,
+    .payment-summary-card,
+    .receipt-card {
+        padding: 18px;
+    }
+
+    .auth-actions,
+    .hero-actions,
+    .receipt-actions {
+        flex-direction: column;
+    }
+
+    .auth-actions button,
+    .hero-actions a,
+    .contact-form > button,
+    .receipt-actions button {
+        width: 100%;
+    }
+
+    .form-row-2,
+    .admin-stats-grid,
+    .detail-specs-grid,
+    .payment-methods {
+        grid-template-columns: 1fr;
+    }
+
+    .enrolled-item,
+    .admin-row-card {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .enrolled-actions {
+        flex-direction: column;
+    }
+
+    .enrolled-actions button,
+    .admin-row-actions button {
+        width: 100%;
+    }
+
+    .receipt-details > div {
+        flex-direction: column;
+        gap: 3px;
+    }
+
+    .about-icon {
+        font-size: 84px;
+        padding: 28px;
+    }
+
+    .toast {
+        left: 16px;
+        right: 16px;
+        bottom: 16px;
+        text-align: center;
     }
 }
-
-/* Supabase authentication additions */
-.account { background: #fff; }
-.account-box { max-width: 550px; margin: auto; background: #f8f9ff; padding: 30px; border-radius: 15px; border: 1px solid #eee; }
-.auth-status { background: #eeeaff; color: #5035c2; padding: 12px 15px; border-radius: 8px; margin-bottom: 18px; font-size: 14px; }
-.auth-actions { display: flex; flex-wrap: wrap; gap: 10px; }
-.secondary-btn { display: inline-block; border: 1px solid #7155e8; background: white; color: #5035c2; padding: 14px 22px; border-radius: 8px; font-size: 15px; cursor: pointer; }
-.secondary-btn:hover { background: #eeeaff; }
-.small-note { color: #777; font-size: 12px; line-height: 1.6; margin-top: 15px; }
-.enrolled-item p { color: #888; font-size: 12px; margin-top: 4px; }
-[hidden] { display: none !important; }
-@media (max-width: 550px) { .account-box { padding: 20px; } .auth-actions { flex-direction: column; } .auth-actions button { width: 100%; } }
