@@ -7,86 +7,533 @@
   <title>SkillSphere - Learn Without Limits</title>
   <link rel="stylesheet" href="style.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
   <header>
-    <nav class="navbar">
-      <h2 class="logo">Skill<span>Sphere.</span></h2>
-      <ul class="nav-links">
-        <li><a href="#home">Home</a></li><li><a href="#courses">Courses</a></li>
-        <li><a href="#account">Account</a></li><li><a href="#dashboard">Dashboard</a></li>
-        <li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li>
-      </ul>
-      <a href="#courses" class="nav-btn">Get Started</a>
+    <nav class="navbar" aria-label="Primary Navigation">
+      <a href="#home" class="logo">Skill<span>Sphere.</span></a>
+
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navMenu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <div class="nav-menu" id="navMenu">
+        <ul class="nav-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#courses">Courses</a></li>
+          <li><a href="#account">Account</a></li>
+          <li><a href="#dashboard">Dashboard</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="#admin" class="admin-nav-link">Admin</a></li>
+        </ul>
+        <a href="#courses" class="nav-btn">Get Started</a>
+      </div>
     </nav>
   </header>
 
-  <section class="hero" id="home">
-    <div class="hero-content">
-      <p class="tagline">LEARN TODAY, LEAD TOMORROW</p>
-      <h1>Unlock Your Potential With <span>Online Learning</span></h1>
-      <p>Learn new skills, explore exciting courses and build a successful future with SkillSphere.</p>
-      <a href="#courses" class="primary-btn">Explore Courses →</a>
-    </div>
-    <div class="hero-image"><div class="hero-card">
-      <div class="book-icon">📚</div><h2>Learn Something New</h2><p>Your journey starts here!</p>
-      <div class="stats"><div><h3>3</h3><p>Courses</p></div><div><h3>∞</h3><p>Opportunities</p></div></div>
-    </div></div>
-  </section>
-
-  <section class="courses section" id="courses">
-    <div class="section-heading"><p class="tagline">EXPLORE AND LEARN</p><h2>Popular Courses</h2><p>Choose a course and start your learning journey.</p></div>
-    <div class="course-container" id="courseContainer" aria-live="polite">
-      <p class="empty-message">Loading courses...</p>
-    </div>
-  </section>
-
-  <section class="account section" id="account">
-    <div class="section-heading"><p class="tagline">YOUR SKILLSPHERE ACCOUNT</p><h2>Student Login / Registration</h2><p>Create an account or sign in to save your enrollments.</p></div>
-    <div class="account-box">
-      <div id="authStatus" class="auth-status">You are not signed in.</div>
-      <form id="authForm" class="contact-form">
-        <input type="text" id="authName" placeholder="Full name (required for registration)" autocomplete="name">
-        <input type="email" id="authEmail" placeholder="Email address" autocomplete="email" required>
-        <input type="password" id="authPassword" placeholder="Password (minimum 6 characters)" autocomplete="current-password" minlength="6" required>
-        <div class="auth-actions">
-          <button type="button" id="signUpBtn" class="primary-btn">Create Account</button>
-          <button type="submit" class="secondary-btn">Sign In</button>
-          <button type="button" id="signOutBtn" class="secondary-btn" hidden>Sign Out</button>
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <p class="tagline">LEARN TODAY, LEAD TOMORROW</p>
+        <h1>Unlock Your Potential With <span>Online Learning</span></h1>
+        <p>Learn new skills, explore exciting courses and build a successful future with SkillSphere.</p>
+        <div class="hero-actions">
+          <a href="#courses" class="primary-btn">Explore Courses →</a>
+          <a href="#account" class="secondary-btn">Student Sign In</a>
         </div>
+      </div>
+      <div class="hero-image">
+        <div class="hero-card">
+          <div class="book-icon">📚</div>
+          <h2>Learn Something New</h2>
+          <p>Your journey starts here!</p>
+          <div class="stats">
+            <div><h3 id="heroCourseCount">3</h3><p>Courses</p></div>
+            <div><h3>∞</h3><p>Opportunities</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="courses section" id="courses">
+      <div class="section-heading">
+        <p class="tagline">EXPLORE AND LEARN</p>
+        <h2>Popular Courses</h2>
+        <p>Choose a course to view full schedule, instructor details, and enroll.</p>
+      </div>
+
+      <div class="course-filters" role="group" aria-label="Filter courses by level">
+        <button type="button" class="filter-btn active" data-level="All">All</button>
+        <button type="button" class="filter-btn" data-level="Beginner">Beginner</button>
+        <button type="button" class="filter-btn" data-level="Intermediate">Intermediate</button>
+        <button type="button" class="filter-btn" data-level="Advanced">Advanced</button>
+      </div>
+
+      <div class="course-container" id="courseContainer" aria-live="polite">
+        <p class="empty-message">Loading courses...</p>
+      </div>
+    </section>
+
+    <section class="account section" id="account">
+      <div class="section-heading">
+        <p class="tagline">YOUR SKILLSPHERE ACCOUNT</p>
+        <h2>Student Login / Registration</h2>
+        <p>Create an account or sign in to enroll and manage your courses.</p>
+      </div>
+      <div class="account-box">
+        <div id="authStatus" class="auth-status">You are not signed in.</div>
+        <form id="authForm" class="contact-form">
+          <input type="text" id="authName" placeholder="Full name (required for registration)" autocomplete="name" maxlength="100">
+          <input type="email" id="authEmail" placeholder="Email address" autocomplete="email" required maxlength="255">
+          <input type="password" id="authPassword" placeholder="Password (minimum 6 characters)" autocomplete="current-password" minlength="6" required>
+          <div class="auth-actions">
+            <button type="button" id="signUpBtn" class="primary-btn">Create Account</button>
+            <button type="submit" id="signInBtn" class="secondary-btn">Sign In</button>
+            <button type="button" id="signOutBtn" class="secondary-btn" hidden>Sign Out</button>
+          </div>
+        </form>
+        <p class="small-note">
+          Demo Student: <strong>student@skillsphere.edu</strong> / <strong>Student@123</strong> — or register a new student account above.
+        </p>
+      </div>
+    </section>
+
+    <section class="dashboard section" id="dashboard">
+      <div class="section-heading">
+        <p class="tagline">YOUR LEARNING SPACE</p>
+        <h2>Student Dashboard</h2>
+        <p>Track your enrolled courses, batch dates, and payment receipts here.</p>
+      </div>
+      <div class="dashboard-box">
+        <div class="dashboard-header">
+          <h3>My Enrolled Courses</h3>
+          <span id="enrolledCountBadge" class="badge-pill">0 Enrolled</span>
+        </div>
+        <div id="enrolledCourses">
+          <p class="empty-message">Sign in to view your enrolled courses.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Separate Admin Login & Management Backend Portal -->
+    <section class="admin-section section" id="admin">
+      <div class="section-heading">
+        <p class="tagline">ADMINISTRATION PORTAL</p>
+        <h2>Admin Login &amp; Backend Console</h2>
+        <p>Separate secure portal for managing courses, pricing, schedules, enrollments, and messages.</p>
+      </div>
+
+      <!-- Admin Login View -->
+      <div id="adminLoginBox" class="account-box admin-login-box">
+        <div class="auth-status admin-badge-bar">🔒 Restricted Area — Administrator Sign In Only</div>
+        <form id="adminLoginForm" class="contact-form">
+          <input type="email" id="adminEmail" placeholder="Admin Email" autocomplete="username" required>
+          <input type="password" id="adminPassword" placeholder="Admin Password" autocomplete="current-password" required>
+          <div class="auth-actions">
+            <button type="submit" class="primary-btn">Sign In as Admin →</button>
+            <button type="button" id="fillDemoAdminBtn" class="secondary-btn">Fill Demo Admin</button>
+          </div>
+        </form>
+        <p class="small-note">
+          Default Admin Credentials: <strong>admin@skillsphere.edu</strong> / <strong>Admin@123</strong>
+        </p>
+      </div>
+
+      <!-- Admin Dashboard View -->
+      <div id="adminDashboard" class="admin-dashboard" hidden>
+        <div class="admin-topbar">
+          <div>
+            <h3>Welcome, <span id="adminDisplayName">Administrator</span></h3>
+            <p class="small-note" style="margin-top:4px;">In-browser backend active • Changes update the live site immediately.</p>
+          </div>
+          <div class="admin-topbar-actions">
+            <button type="button" id="resetDemoBtn" class="secondary-btn small-btn">Reset Demo Data</button>
+            <button type="button" id="adminSignOutBtn" class="danger-btn small-btn">Admin Sign Out</button>
+          </div>
+        </div>
+
+        <div class="admin-stats-grid" id="adminStatsGrid"></div>
+
+        <div class="admin-tabs" role="tablist" aria-label="Admin sections">
+          <button type="button" class="admin-tab active" data-tab="courses" role="tab" aria-selected="true">Courses</button>
+          <button type="button" class="admin-tab" data-tab="enrollments" role="tab" aria-selected="false">Enrollments &amp; Payments</button>
+          <button type="button" class="admin-tab" data-tab="students" role="tab" aria-selected="false">Students</button>
+          <button type="button" class="admin-tab" data-tab="messages" role="tab" aria-selected="false">Messages</button>
+        </div>
+
+        <!-- Tab 1: Courses CRUD -->
+        <div class="admin-panel" id="tab-courses">
+          <div class="admin-panel-grid">
+            <form id="adminCourseForm" class="admin-card-form">
+              <h4 id="courseFormTitle">Add New Course</h4>
+              <input type="hidden" id="courseEditId">
+              <input type="text" id="courseTitle" placeholder="Course Title" required maxlength="100">
+              <div class="form-row-2">
+                <select id="courseLevel" required>
+                  <option value="Beginner">Beginner</option>
+                  <option value="Intermediate">Intermediate</option>
+                  <option value="Advanced">Advanced</option>
+                </select>
+                <input type="text" id="courseDuration" placeholder="Duration (e.g. 8 Weeks)" required maxlength="40">
+              </div>
+              <div class="form-row-2">
+                <input type="number" id="coursePrice" placeholder="Price in INR (e.g. 2499)" min="0" step="1" required>
+                <input type="text" id="courseTeacher" placeholder="Teacher / Instructor Name" required maxlength="80">
+              </div>
+              <div class="form-row-2">
+                <label class="field-label">
+                  <span>Start Date</span>
+                  <input type="date" id="courseStartDate" required>
+                </label>
+                <label class="field-label">
+                  <span>End Date</span>
+                  <input type="date" id="courseEndDate" required>
+                </label>
+              </div>
+              <div class="form-row-2">
+                <input type="number" id="courseRating" placeholder="Rating (1.0 - 5.0)" min="1" max="5" step="0.1" value="4.8" required>
+                <select id="courseIcon" aria-label="Course Icon">
+                  <option value="🌐">🌐 Web</option>
+                  <option value="🐍">🐍 Python</option>
+                  <option value="☕">☕ Java</option>
+                  <option value="⚛️">⚛️ React</option>
+                  <option value="🗄️">🗄️ Database</option>
+                  <option value="🤖">🤖 AI / ML</option>
+                  <option value="📱">📱 Mobile</option>
+                  <option value="🔐">🔐 Security</option>
+                </select>
+              </div>
+              <input type="text" id="courseMode" placeholder="Mode (e.g. Live + Recorded • Certificate)" value="Live + Recorded • Certificate Included" required maxlength="80">
+              <textarea id="courseDescription" placeholder="Course Description" required maxlength="350"></textarea>
+              <textarea id="courseSyllabus" placeholder="Syllabus topics (comma separated)" required maxlength="500"></textarea>
+              <label class="checkbox-label">
+                <input type="checkbox" id="courseActive" checked>
+                <span>Course is active &amp; visible to students</span>
+              </label>
+              <div class="auth-actions">
+                <button type="submit" class="primary-btn" id="saveCourseBtn">Add Course</button>
+                <button type="button" class="secondary-btn" id="cancelEditCourseBtn" hidden>Cancel Edit</button>
+              </div>
+            </form>
+
+            <div class="admin-list-card">
+              <h4>Existing Courses</h4>
+              <div id="adminCourseList" class="admin-item-list"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 2: Enrollments & Payments -->
+        <div class="admin-panel" id="tab-enrollments" hidden>
+          <div class="admin-list-card">
+            <h4>All Student Enrollments &amp; Payments</h4>
+            <div class="table-responsive">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Student</th>
+                    <th>Course</th>
+                    <th>Amount Paid</th>
+                    <th>Method / Txn ID</th>
+                    <th>Date</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="adminEnrollmentsBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 3: Students -->
+        <div class="admin-panel" id="tab-students" hidden>
+          <div class="admin-list-card">
+            <h4>Registered Students</h4>
+            <div class="table-responsive">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Full Name</th>
+                    <th>Email</th>
+                    <th>Joined</th>
+                    <th>Enrollments</th>
+                  </tr>
+                </thead>
+                <tbody id="adminStudentsBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 4: Messages -->
+        <div class="admin-panel" id="tab-messages" hidden>
+          <div class="admin-list-card">
+            <h4>Contact Inquiries</h4>
+            <div id="adminMessagesList" class="admin-item-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="about section" id="about">
+      <div class="about-content">
+        <p class="tagline">ABOUT SKILLSPHERE</p>
+        <h2>Education Made Simple For Everyone</h2>
+        <p>SkillSphere is an online learning platform designed to help students develop technical knowledge and practical skills. Our goal is to make learning simple, accessible and enjoyable.</p>
+      </div>
+      <div class="about-icon" aria-hidden="true">🎓</div>
+    </section>
+
+    <section class="contact section" id="contact">
+      <div class="section-heading">
+        <p class="tagline">GET IN TOUCH</p>
+        <h2>Contact Us</h2>
+        <p>Have questions? We would love to hear from you.</p>
+      </div>
+      <form id="contactForm" class="contact-form">
+        <input type="text" id="contactName" placeholder="Your Name" required maxlength="100">
+        <input type="email" id="contactEmail" placeholder="Your Email" required maxlength="255">
+        <textarea id="contactMessage" placeholder="Your Message" required maxlength="3000"></textarea>
+        <button type="submit" class="primary-btn">Send Message →</button>
       </form>
-      <p class="small-note">If email confirmation is enabled in Supabase, verify the email sent to you before signing in.</p>
+    </section>
+  </main>
+
+  <footer>
+    <h2 class="logo">Skill<span>Sphere.</span></h2>
+    <p>Learn Without Limits. Build Your Future.</p>
+    <p>© 2026 SkillSphere. All Rights Reserved.</p>
+  </footer>
+
+  <!-- =====================================================================
+       Course Detail Page Overlay
+       ===================================================================== -->
+  <div id="courseDetailPage" class="page-overlay" role="dialog" aria-modal="true" aria-labelledby="detailCourseTitle" hidden>
+    <div class="overlay-topbar">
+      <div class="overlay-topbar-inner">
+        <button type="button" id="closeDetailBtn" class="back-btn">← Back to Courses</button>
+        <div class="step-indicator">
+          <span class="step active">1. Course Details</span>
+          <span class="step-sep">→</span>
+          <span class="step">2. Payment</span>
+          <span class="step-sep">→</span>
+          <span class="step">3. Confirmation</span>
+        </div>
+      </div>
     </div>
-  </section>
 
-  <section class="dashboard section" id="dashboard">
-    <div class="section-heading"><p class="tagline">YOUR LEARNING SPACE</p><h2>Student Dashboard</h2><p>Track your enrolled courses here.</p></div>
-    <div class="dashboard-box"><h3>My Enrolled Courses</h3><div id="enrolledCourses"><p class="empty-message">Sign in to view your enrolled courses.</p></div></div>
-  </section>
+    <div class="overlay-container">
+      <div class="detail-grid">
+        <div class="detail-main">
+          <div class="detail-header-card">
+            <div class="detail-icon-row">
+              <span id="detailIcon" class="detail-icon">🌐</span>
+              <span id="detailLevel" class="level">Beginner</span>
+              <span id="detailRating" class="rating-pill">⭐ 4.9</span>
+            </div>
+            <h1 id="detailCourseTitle">Course Title</h1>
+            <p id="detailDescription" class="detail-description"></p>
+          </div>
 
-  <section class="about section" id="about">
-    <div class="about-content"><p class="tagline">ABOUT SKILLSPHERE</p><h2>Education Made Simple For Everyone</h2>
-      <p>SkillSphere is an online learning platform designed to help students develop technical knowledge and practical skills. Our goal is to make learning simple, accessible and enjoyable.</p>
-    </div><div class="about-icon">🎓</div>
-  </section>
+          <div class="detail-specs-grid">
+            <div class="spec-card">
+              <span class="spec-label">⏱ Duration</span>
+              <strong id="detailDuration">-</strong>
+            </div>
+            <div class="spec-card">
+              <span class="spec-label">👨‍🏫 Teacher</span>
+              <strong id="detailTeacher">-</strong>
+            </div>
+            <div class="spec-card">
+              <span class="spec-label">📅 Start Date</span>
+              <strong id="detailStartDate">-</strong>
+            </div>
+            <div class="spec-card">
+              <span class="spec-label">🏁 End Date</span>
+              <strong id="detailEndDate">-</strong>
+            </div>
+            <div class="spec-card spec-card-wide">
+              <span class="spec-label">🎓 Learning Format &amp; Certification</span>
+              <strong id="detailMode">-</strong>
+            </div>
+          </div>
 
-  <section class="contact section" id="contact">
-    <div class="section-heading"><p class="tagline">GET IN TOUCH</p><h2>Contact Us</h2><p>Have questions? We would love to hear from you.</p></div>
-    <form id="contactForm" class="contact-form">
-      <input type="text" id="contactName" placeholder="Your Name" required maxlength="100">
-      <input type="email" id="contactEmail" placeholder="Your Email" required maxlength="255">
-      <textarea id="contactMessage" placeholder="Your Message" required maxlength="3000"></textarea>
-      <button type="submit" class="primary-btn">Send Message →</button>
-    </form>
-  </section>
+          <div class="detail-syllabus-card">
+            <h3>What You Will Learn (Syllabus)</h3>
+            <ul id="detailSyllabusList" class="syllabus-list"></ul>
+          </div>
+        </div>
 
-  <footer><h2 class="logo">Skill<span>Sphere.</span></h2><p>Learn Without Limits. Build Your Future.</p><p>© 2026 SkillSphere. All Rights Reserved.</p></footer>
+        <aside class="detail-sidebar">
+          <div class="checkout-summary-card">
+            <p class="tagline">COURSE FEE</p>
+            <div class="price-display" id="detailPrice">₹0</div>
+            <p class="price-subtext">Inclusive of all course materials &amp; completion certificate.</p>
+
+            <ul class="summary-checklist">
+              <li>✓ Full access from <strong id="summaryStartDate">-</strong> to <strong id="summaryEndDate">-</strong></li>
+              <li>✓ Mentorship by <strong id="summaryTeacher">-</strong></li>
+              <li>✓ Lifetime access to recorded sessions</li>
+              <li>✓ Verified SkillSphere Certificate</li>
+            </ul>
+
+            <button type="button" id="proceedToPaymentBtn" class="primary-btn full-width-btn">
+              Proceed to Payment →
+            </button>
+            <button type="button" id="detailGoDashboardBtn" class="secondary-btn full-width-btn" hidden>
+              Already Enrolled ✓ — View Dashboard
+            </button>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       Payment Page Overlay
+       ===================================================================== -->
+  <div id="paymentPage" class="page-overlay" role="dialog" aria-modal="true" aria-labelledby="paymentHeading" hidden>
+    <div class="overlay-topbar">
+      <div class="overlay-topbar-inner">
+        <button type="button" id="backToDetailBtn" class="back-btn">← Back to Course Details</button>
+        <div class="step-indicator">
+          <span class="step done">1. Course Details</span>
+          <span class="step-sep">→</span>
+          <span class="step active" id="paymentStepLabel">2. Payment</span>
+          <span class="step-sep">→</span>
+          <span class="step" id="confirmStepLabel">3. Confirmation</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="overlay-container">
+      <!-- Payment Checkout Form View -->
+      <div id="paymentCheckoutView" class="payment-grid">
+        <div class="payment-form-card">
+          <h2 id="paymentHeading">Complete Your Enrollment</h2>
+          <p class="small-note" style="margin-top:4px; margin-bottom:20px;">
+            Enrolling student: <strong id="payStudentName">-</strong> (<span id="payStudentEmail">-</span>)
+          </p>
+
+          <div class="payment-methods" role="tablist" aria-label="Payment Methods">
+            <button type="button" class="pay-method-btn active" data-method="UPI">📱 UPI</button>
+            <button type="button" class="pay-method-btn" data-method="Card">💳 Credit / Debit Card</button>
+            <button type="button" class="pay-method-btn" data-method="NetBanking">🏦 Net Banking</button>
+          </div>
+
+          <form id="paymentForm" class="payment-form">
+            <!-- UPI Fields -->
+            <div id="payFieldsUPI" class="pay-method-panel">
+              <label class="field-label">
+                <span>Enter UPI ID</span>
+                <input type="text" id="upiIdInput" placeholder="e.g. yourname@okicici or 9876543210@ybl">
+              </label>
+              <p class="small-note">Supports Google Pay, PhonePe, Paytm, BHIM &amp; all UPI apps.</p>
+            </div>
+
+            <!-- Card Fields -->
+            <div id="payFieldsCard" class="pay-method-panel" hidden>
+              <label class="field-label">
+                <span>Cardholder Name</span>
+                <input type="text" id="cardNameInput" placeholder="Name on card" maxlength="80">
+              </label>
+              <label class="field-label">
+                <span>Card Number</span>
+                <input type="text" id="cardNumberInput" placeholder="1234 5678 9012 3456" maxlength="19" inputmode="numeric">
+              </label>
+              <div class="form-row-2">
+                <label class="field-label">
+                  <span>Expiry (MM/YY)</span>
+                  <input type="text" id="cardExpiryInput" placeholder="08/29" maxlength="5" inputmode="numeric">
+                </label>
+                <label class="field-label">
+                  <span>CVV</span>
+                  <input type="password" id="cardCvvInput" placeholder="123" maxlength="4" inputmode="numeric">
+                </label>
+              </div>
+            </div>
+
+            <!-- Net Banking Fields -->
+            <div id="payFieldsNetBanking" class="pay-method-panel" hidden>
+              <label class="field-label">
+                <span>Select Your Bank</span>
+                <select id="netBankSelect">
+                  <option value="">-- Choose a Bank --</option>
+                  <option value="State Bank of India">State Bank of India (SBI)</option>
+                  <option value="HDFC Bank">HDFC Bank</option>
+                  <option value="ICICI Bank">ICICI Bank</option>
+                  <option value="Axis Bank">Axis Bank</option>
+                  <option value="Kotak Mahindra Bank">Kotak Mahindra Bank</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="coupon-box">
+              <input type="text" id="couponInput" placeholder="Promo code (try SKILL10)">
+              <button type="button" id="applyCouponBtn" class="secondary-btn small-btn">Apply</button>
+            </div>
+            <p id="couponFeedback" class="small-note" style="margin-top:6px;"></p>
+
+            <button type="submit" id="confirmPayBtn" class="primary-btn full-width-btn" style="margin-top:18px;">
+              Pay ₹0 &amp; Enroll Now →
+            </button>
+          </form>
+        </div>
+
+        <aside class="payment-summary-card">
+          <h3>Order Summary</h3>
+          <div class="order-course-mini">
+            <span id="payCourseIcon" class="order-icon">🌐</span>
+            <div>
+              <strong id="payCourseTitle">Course Title</strong>
+              <p id="payCourseMeta">Duration • Teacher</p>
+              <p id="payCourseDates">Start - End</p>
+            </div>
+          </div>
+
+          <div class="price-breakdown">
+            <div class="price-row"><span>Course Fee</span><span id="payBasePrice">₹0</span></div>
+            <div class="price-row" id="payDiscountRow" hidden><span>Promo Discount (10%)</span><span id="payDiscountAmount">-₹0</span></div>
+            <div class="price-row"><span>Platform &amp; Certificate Fee</span><span>Included</span></div>
+            <div class="price-row total"><span>Total Payable</span><span id="payTotalAmount">₹0</span></div>
+          </div>
+          <p class="small-note">🔒 100% Secure Simulated Checkout • Instant Enrollment Access</p>
+        </aside>
+      </div>
+
+      <!-- Payment Confirmation Receipt View -->
+      <div id="paymentReceiptView" class="receipt-card" hidden>
+        <div class="receipt-icon">✅</div>
+        <h2>Payment Successful &amp; Enrolled!</h2>
+        <p class="receipt-subtitle">Your seat has been confirmed. Welcome to your new SkillSphere course.</p>
+
+        <div class="receipt-details">
+          <div><span>Transaction ID</span><strong id="receiptTxnId">-</strong></div>
+          <div><span>Course</span><strong id="receiptCourse">-</strong></div>
+          <div><span>Teacher</span><strong id="receiptTeacher">-</strong></div>
+          <div><span>Duration</span><strong id="receiptDuration">-</strong></div>
+          <div><span>Batch Dates</span><strong id="receiptDates">-</strong></div>
+          <div><span>Payment Method</span><strong id="receiptMethod">-</strong></div>
+          <div><span>Amount Paid</span><strong id="receiptAmount">-</strong></div>
+        </div>
+
+        <div class="receipt-actions">
+          <button type="button" id="receiptGoDashboardBtn" class="primary-btn">Go to Student Dashboard →</button>
+          <button type="button" id="receiptBrowseBtn" class="secondary-btn">Browse More Courses</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <!-- Supabase JavaScript client (v2 UMD build) -->
+  <script src="script.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="supabase-config.js"></script>
-  <script src="script.js"></script>
 </body>
 </html>
